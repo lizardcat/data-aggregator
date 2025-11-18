@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model GitHubData {
+  id                String   @id @default(uuid())
+  totalCommits      Int      @default(0)
+  totalPRs          Int      @default(0)
+  totalIssues       Int      @default(0)
+  totalStars        Int      @default(0)
+  languageBreakdown String   // JSON string
+  contributionGraph String   // JSON string
+  topRepositories   String   // JSON string
+  timestamp         DateTime @default(now())
+
+  @@index([timestamp])
+}
+
+model SpotifyData {
+  id              String   @id @default(uuid())
+  topArtists      String   // JSON string
+  topTracks       String   // JSON string
+  listeningTime   Int      @default(0)
+  genreBreakdown  String   // JSON string
+  recentlyPlayed  String   // JSON string
+  timestamp       DateTime @default(now())
+
+  @@index([timestamp])
+}
+
+model TwitterData {
+  id              String   @id @default(uuid())
+  totalTweets     Int      @default(0)
+  totalLikes      Int      @default(0)
+  totalRetweets   Int      @default(0)
+  followerCount   Int      @default(0)
+  followingCount  Int      @default(0)
+  engagementRate  Float    @default(0)
+  topTweets       String   // JSON string
+  timestamp       DateTime @default(now())
+
+  @@index([timestamp])
+}
+
+model SyncLog {
+  id         String   @id @default(uuid())
+  source     String   // 'github', 'spotify', 'twitter'
+  status     String   // 'success', 'error'
+  message    String?
+  timestamp  DateTime @default(now())
+
+  @@index([source, timestamp])
+}
