@@ -1,10 +1,18 @@
 # Personal Data Aggregator
 
-A unified analytics dashboard that aggregates data from multiple APIs (GitHub, Spotify, Twitter/X) to provide comprehensive insights into your digital life.
+A unified analytics dashboard that aggregates data from multiple APIs (GitHub, Spotify, Twitter/X, WakaTime, Goodreads, Steam, Last.fm, Stack Overflow) to provide comprehensive insights into your digital life.
 
 ## Features
 
-- **Multi-Platform Integration**: Pull data from GitHub, Spotify, and Twitter/X
+- **Multi-Platform Integration**: Pull data from 8 different platforms:
+  - **GitHub**: Commits, PRs, issues, stars, language breakdown
+  - **WakaTime**: Coding time, languages, editors, projects
+  - **Stack Overflow**: Reputation, badges, questions, answers
+  - **Spotify**: Listening time, top artists, tracks
+  - **Last.fm**: Scrobbles, top artists, tracks, albums
+  - **Goodreads**: Books read, pages, ratings
+  - **Twitter/X**: Tweets, engagement, followers
+  - **Steam**: Games, playtime, achievements
 - **Beautiful Dashboard**: Card-based layout with interactive charts and visualizations
 - **Time Range Filtering**: View data from last week, month, year, or all time
 - **Automated Data Fetching**: Scheduled jobs to periodically fetch and store data
@@ -18,7 +26,7 @@ A unified analytics dashboard that aggregates data from multiple APIs (GitHub, S
 - **Backend**: Next.js API Routes, Prisma ORM
 - **Database**: SQLite (development) / PostgreSQL (production)
 - **Charts**: Recharts
-- **APIs**: GitHub GraphQL/REST, Spotify Web API, Twitter API v2
+- **APIs**: GitHub, WakaTime, Stack Overflow, Spotify, Last.fm, Goodreads, Twitter, Steam
 
 ## Project Structure
 
@@ -149,6 +157,41 @@ npm run dev
 3. Generate API keys and access tokens
 4. Ensure you have "Read" permissions
 5. Add credentials to your `.env` file
+
+### WakaTime
+
+1. Go to [WakaTime Settings](https://wakatime.com/settings/account)
+2. Copy your Secret API Key
+3. Add to your `.env` file as `WAKATIME_API_KEY`
+
+### Goodreads
+
+**Note**: Goodreads has restricted new API key applications. This integration only works if you already have an API key.
+
+1. If you have an existing API key, find it at [Goodreads API Keys](https://www.goodreads.com/api/keys)
+2. Your User ID can be found in your Goodreads profile URL
+3. Add both to your `.env` file
+
+### Steam
+
+1. Go to [Steam Web API Key](https://steamcommunity.com/dev/apikey)
+2. Register for an API key (requires Steam account)
+3. Find your Steam ID 64 at [SteamID.io](https://steamid.io/) by entering your profile URL
+4. Add both to your `.env` file
+
+### Last.fm
+
+1. Go to [Last.fm API Account](https://www.last.fm/api/account/create)
+2. Create an API account
+3. Copy your API Key
+4. Your username is your Last.fm profile username
+5. Add both to your `.env` file
+
+### Stack Overflow
+
+1. Find your Stack Overflow User ID from your profile URL (e.g., `https://stackoverflow.com/users/YOUR_ID/username`)
+2. (Optional) Get an API key at [Stack Apps](https://stackapps.com/apps/oauth/register) for higher rate limits
+3. Add to your `.env` file
 
 ## Usage
 

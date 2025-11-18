@@ -125,7 +125,7 @@ export async function GET(request: NextRequest) {
     }
 
     // If no source specified, return all data
-    const [githubData, spotifyData, twitterData] = await Promise.all([
+    const [githubData, spotifyData, twitterData, wakatimeData, goodreadsData, steamData, lastfmData, stackoverflowData] = await Promise.all([
       prisma.gitHubData.findFirst({
         where: { timestamp: { gte: startDate } },
         orderBy: { timestamp: 'desc' },
@@ -135,6 +135,26 @@ export async function GET(request: NextRequest) {
         orderBy: { timestamp: 'desc' },
       }),
       prisma.twitterData.findFirst({
+        where: { timestamp: { gte: startDate } },
+        orderBy: { timestamp: 'desc' },
+      }),
+      prisma.wakaTimeData.findFirst({
+        where: { timestamp: { gte: startDate } },
+        orderBy: { timestamp: 'desc' },
+      }),
+      prisma.goodreadsData.findFirst({
+        where: { timestamp: { gte: startDate } },
+        orderBy: { timestamp: 'desc' },
+      }),
+      prisma.steamData.findFirst({
+        where: { timestamp: { gte: startDate } },
+        orderBy: { timestamp: 'desc' },
+      }),
+      prisma.lastFmData.findFirst({
+        where: { timestamp: { gte: startDate } },
+        orderBy: { timestamp: 'desc' },
+      }),
+      prisma.stackOverflowData.findFirst({
         where: { timestamp: { gte: startDate } },
         orderBy: { timestamp: 'desc' },
       }),
@@ -179,6 +199,72 @@ export async function GET(request: NextRequest) {
         engagementRate: twitterData.engagementRate,
         topTweets: JSON.parse(twitterData.topTweets),
         timestamp: twitterData.timestamp,
+      }
+    }
+
+    if (wakatimeData) {
+      response.wakatime = {
+        id: wakatimeData.id,
+        totalSeconds: wakatimeData.totalSeconds,
+        dailyAverage: wakatimeData.dailyAverage,
+        languageBreakdown: JSON.parse(wakatimeData.languageBreakdown),
+        editorBreakdown: JSON.parse(wakatimeData.editorBreakdown),
+        projectBreakdown: JSON.parse(wakatimeData.projectBreakdown),
+        bestDay: JSON.parse(wakatimeData.bestDay),
+        topLanguage: wakatimeData.topLanguage,
+        timestamp: wakatimeData.timestamp,
+      }
+    }
+
+    if (goodreadsData) {
+      response.goodreads = {
+        id: goodreadsData.id,
+        booksRead: goodreadsData.booksRead,
+        pagesRead: goodreadsData.pagesRead,
+        averageRating: goodreadsData.averageRating,
+        currentlyReading: goodreadsData.currentlyReading,
+        toRead: goodreadsData.toRead,
+        topBooks: JSON.parse(goodreadsData.topBooks),
+        yearlyGoal: goodreadsData.yearlyGoal ? JSON.parse(goodreadsData.yearlyGoal) : undefined,
+        timestamp: goodreadsData.timestamp,
+      }
+    }
+
+    if (steamData) {
+      response.steam = {
+        id: steamData.id,
+        totalGames: steamData.totalGames,
+        totalPlaytime: steamData.totalPlaytime,
+        recentPlaytime: steamData.recentPlaytime,
+        topGames: JSON.parse(steamData.topGames),
+        achievementStats: JSON.parse(steamData.achievementStats),
+        timestamp: steamData.timestamp,
+      }
+    }
+
+    if (lastfmData) {
+      response.lastfm = {
+        id: lastfmData.id,
+        totalScrobbles: lastfmData.totalScrobbles,
+        topArtists: JSON.parse(lastfmData.topArtists),
+        topTracks: JSON.parse(lastfmData.topTracks),
+        topAlbums: JSON.parse(lastfmData.topAlbums),
+        recentTracks: JSON.parse(lastfmData.recentTracks),
+        timestamp: lastfmData.timestamp,
+      }
+    }
+
+    if (stackoverflowData) {
+      response.stackoverflow = {
+        id: stackoverflowData.id,
+        reputation: stackoverflowData.reputation,
+        badges: JSON.parse(stackoverflowData.badges),
+        questionCount: stackoverflowData.questionCount,
+        answerCount: stackoverflowData.answerCount,
+        acceptRate: stackoverflowData.acceptRate,
+        topTags: JSON.parse(stackoverflowData.topTags),
+        recentActivity: JSON.parse(stackoverflowData.recentActivity),
+        timestamp: stackoverflowData.timestamp,
       }
     }
 

@@ -47,9 +47,75 @@ model TwitterData {
   @@index([timestamp])
 }
 
+model WakaTimeData {
+  id                String   @id @default(uuid())
+  totalSeconds      Int      @default(0)
+  dailyAverage      Int      @default(0)
+  languageBreakdown String   // JSON string
+  editorBreakdown   String   // JSON string
+  projectBreakdown  String   // JSON string
+  bestDay           String   // JSON string
+  topLanguage       String
+  timestamp         DateTime @default(now())
+
+  @@index([timestamp])
+}
+
+model GoodreadsData {
+  id               String   @id @default(uuid())
+  booksRead        Int      @default(0)
+  pagesRead        Int      @default(0)
+  averageRating    Float    @default(0)
+  currentlyReading Int      @default(0)
+  toRead           Int      @default(0)
+  topBooks         String   // JSON string
+  yearlyGoal       String?  // JSON string
+  timestamp        DateTime @default(now())
+
+  @@index([timestamp])
+}
+
+model SteamData {
+  id               String   @id @default(uuid())
+  totalGames       Int      @default(0)
+  totalPlaytime    Int      @default(0)
+  recentPlaytime   Int      @default(0)
+  topGames         String   // JSON string
+  achievementStats String   // JSON string
+  timestamp        DateTime @default(now())
+
+  @@index([timestamp])
+}
+
+model LastFmData {
+  id             String   @id @default(uuid())
+  totalScrobbles Int      @default(0)
+  topArtists     String   // JSON string
+  topTracks      String   // JSON string
+  topAlbums      String   // JSON string
+  recentTracks   String   // JSON string
+  timestamp      DateTime @default(now())
+
+  @@index([timestamp])
+}
+
+model StackOverflowData {
+  id             String   @id @default(uuid())
+  reputation     Int      @default(0)
+  badges         String   // JSON string
+  questionCount  Int      @default(0)
+  answerCount    Int      @default(0)
+  acceptRate     Float?
+  topTags        String   // JSON string
+  recentActivity String   // JSON string
+  timestamp      DateTime @default(now())
+
+  @@index([timestamp])
+}
+
 model SyncLog {
   id         String   @id @default(uuid())
-  source     String   // 'github', 'spotify', 'twitter'
+  source     String   // 'github', 'spotify', 'twitter', 'wakatime', 'goodreads', 'steam', 'lastfm', 'stackoverflow'
   status     String   // 'success', 'error'
   message    String?
   timestamp  DateTime @default(now())
